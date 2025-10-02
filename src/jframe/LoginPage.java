@@ -38,8 +38,52 @@ public class LoginPage extends javax.swing.JFrame {
 
     // Set Icon method
     private void setIconImage() {
-        setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("logo.png")));
-
+        try {
+            // Try to load the logo image from different possible locations
+            String[] possiblePaths = {
+                "/adminIcons/icons8_Library_32px.png",
+                "src/adminIcons/icons8_Library_32px.png",
+                "icons8_Library_32px.png"
+            };
+            
+            java.awt.Image icon = null;
+            for (String path : possiblePaths) {
+                try {
+                    java.net.URL logoUrl = getClass().getResource(path);
+                    if (logoUrl == null) {
+                        // Try loading as file
+                        java.io.File file = new java.io.File(path);
+                        if (file.exists()) {
+                            icon = Toolkit.getDefaultToolkit().getImage(file.getAbsolutePath());
+                            break;
+                        }
+                    } else {
+                        icon = Toolkit.getDefaultToolkit().getImage(logoUrl);
+                        break;
+                    }
+                } catch (Exception e) {
+                    // Ignore and try next path
+                }
+            }
+            
+            if (icon != null) {
+                setIconImage(icon);
+            } else {
+                System.out.println("Logo image not found, using default Java icon");
+                // Create a simple colored icon as fallback
+                java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_RGB);
+                java.awt.Graphics2D g2d = img.createGraphics();
+                g2d.setColor(java.awt.Color.BLUE);
+                g2d.fillRect(0, 0, 32, 32);
+                g2d.setColor(java.awt.Color.WHITE);
+                g2d.drawString("LMS", 5, 20);
+                g2d.dispose();
+                setIconImage(img);
+            }
+        } catch (Exception e) {
+            System.err.println("Error setting icon: " + e.getMessage());
+            // Continue without setting an icon
+        }
     }
 
     Connection con;
@@ -157,13 +201,35 @@ public class LoginPage extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/library-3.png.png"))); // NOI18N
+        try {
+            java.net.URL imgUrl = getClass().getResource("/icons/library-3.png.png");
+            if (imgUrl != null) {
+                jLabel5.setIcon(new javax.swing.ImageIcon(imgUrl));
+            } else {
+                System.out.println("Warning: Could not load library-3.png.png");
+                jLabel5.setVisible(false);
+            }
+        } catch (Exception e) {
+            System.out.println("Error loading image: " + e.getMessage());
+            jLabel5.setVisible(false);
+        }
         jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 190, 750, 570));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/signup-library-icon.png"))); // NOI18N
+        try {
+            java.net.URL imgUrl = getClass().getResource("/icons/signup-library-icon.png");
+            if (imgUrl != null) {
+                jLabel11.setIcon(new javax.swing.ImageIcon(imgUrl));
+            } else {
+                System.out.println("Warning: Could not load signup-library-icon.png");
+                jLabel11.setText("Sign Up");
+            }
+        } catch (Exception e) {
+            System.out.println("Error loading image: " + e.getMessage());
+            jLabel11.setText("Sign Up");
+        }
         jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 190, 750, 570));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));

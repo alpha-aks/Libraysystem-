@@ -1,0 +1,14 @@
+const path = require('path');
+
+module.exports = {
+  webpack: {
+    alias: {
+      '@': path.resolve(__dirname, 'src/'),
+      '@components': path.resolve(__dirname, 'src/components/'),
+      '@pages': path.resolve(__dirname, 'src/pages/'),
+      '@services': path.resolve(__dirname, 'src/services/'),
+      '@context': path.resolve(__dirname, 'src/context/'),
+      '@theme': path.resolve(__dirname, 'src/theme/')
+    }
+  }
+};
